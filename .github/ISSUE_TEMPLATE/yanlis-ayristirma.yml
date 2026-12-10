@@ -1,0 +1,27 @@
+name: 🧩 Yanlış ayrıştırılan adres
+description: Bir adres yanlış alanlara ayrıldı ya da bir alan bulunamadı.
+labels: ["ayrıştırma"]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ Gerçek kişisel adres paylaşmayın. Kapı numarası, sokak gibi bilgileri değiştirin; biçimi koruyun."
+  - type: textarea
+    id: girdi
+    attributes:
+      label: Girdi
+      placeholder: "ATATÜRK MH. CUMHURIYET CD NO:5 D:3 KADIKÖY/ISTANBUL"
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen alanlar
+      placeholder: |
+        mahalle: Atatürk Mahallesi
+        cadde: Cumhuriyet Caddesi
+    validations:
+      required: true
+  - type: textarea
+    id: gelen
+    attributes:
+      label: "Gelen sonuç (parse çıktısı)"

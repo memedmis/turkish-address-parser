@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adres: Türkçe adres ayrıştırıcı</title>
+<meta name="description" content="Serbest yazılmış Türkçe adresi mahalle, cadde, sokak, no, daire, ilçe, il ve posta kodu alanlarına ayırın.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --fg:#1c1d1f; --mut:#6b6f76; --line:#e4e4e0; --acc:#c8102e; --ok:#1f7a4d; --warn:#9a6700; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141518; --card:#1c1e22; --fg:#e8e8e6; --mut:#9a9ea6; --line:#2c2f35; --acc:#ff5a6e; --ok:#5bd296; --warn:#e3b341; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h1 span { color: var(--acc); }
+  p.lead { color: var(--mut); margin: 0 0 24px; }
+  textarea { width:100%; min-height: 92px; padding: 14px; font: 16px/1.5 ui-monospace, Consolas, monospace; color: var(--fg);
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+  .ornekler { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 24px; }
+  .ornekler button { font: 13px system-ui; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  .ornekler button:hover { border-color: var(--acc); }
+  .kart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .kart h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin: 0 0 10px; }
+  .normal { font-size: 18px; white-space: pre-line; }
+  table { width:100%; border-collapse: collapse; }
+  td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--mut); width: 140px; } tr:last-child td { border-bottom: 0; }
+  .bos { color: var(--line); }
+  ul.uyari { margin: 0; padding-left: 18px; color: var(--warn); } ul.uyari:empty::before { content: "Uyarı yok ✓"; color: var(--ok); margin-left: -18px; }
+  pre { margin:0; overflow:auto; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  footer { color: var(--mut); font-size: 14px; margin-top: 28px; } a { color: var(--acc); }
+  .sekme { display:flex; gap:6px; margin-bottom: 10px; } .sekme button { font: 13px system-ui; padding: 4px 10px; border-radius: 6px; border:1px solid var(--line); background: transparent; color: var(--mut); cursor:pointer; }
+  .sekme button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>adres</span> · Türkçe adres ayrıştırıcı</h1>
+  <p class="lead">Dağınık yazılmış bir adresi yapıştırın; alanlarına ayrılmış ve standart biçime getirilmiş hâlini görün. Her şey tarayıcınızda çalışır, adres hiçbir yere gönderilmez.</p>
+
+  <label for="girdi" class="sr">Adres</label>
+  <textarea id="girdi" spellcheck="false">ATATÜRK MH. CUMHURIYET CD NO:5 D:3 34710 KADIKÖY/ISTANBUL</textarea>
+  <div class="ornekler" id="ornekler"></div>
+
+  <div class="kart">
+    <div class="sekme"><button data-b="tek-satir" aria-pressed="true">Tek satır</button><button data-b="cok-satir" aria-pressed="false">Kargo etiketi</button></div>
+    <div class="normal" id="normal"></div>
+  </div>
+  <div class="kart"><h2>Alanlar</h2><table id="alanlar"></table></div>
+  <div class="kart"><h2>Uyarılar</h2><ul class="uyari" id="uyarilar"></ul></div>
+  <div class="kart"><h2>JSON</h2><pre id="json"></pre></div>
+
+  <footer>
+    <code>npm install adres</code> · <a href="https://github.com/zeusgromx/adres">GitHub</a> · MIT lisanslı.
+    Yanlış ayrıştırılan bir adres mi buldunuz? <a href="https://github.com/zeusgromx/adres/issues/new">Bildirin</a> (kişisel bilgileri değiştirerek).
+  </footer>
+</main>
+<script type="module">
+  import { parse, format } from "./adres.js";
+  const ORNEKLER = [
+    "ATATÜRK MH. CUMHURIYET CD NO:5 D:3 34710 KADIKÖY/ISTANBUL",
+    "Kızılay Mahallesi, Atatürk Bulvarı No:45 Kat:3 Daire:7, 06420 Çankaya, Ankara",
+    "alsancak mah 1453 sokak no 5 d 2 konak izmir",
+    "Yıldız Sitesi B Blok Kat 2 Daire 8 Bahçeşehir 2. Kısım Mah. 34488 Başakşehir İstanbul",
+    "Merkez Mah. Dış Kapı No: 15 İç Kapı No: 4 41000 İzmit/Kocaeli",
+    "Cumhuriyet Mah. Gül Sok. Güneş Apt. No:3/5 Migros karşısı 35000",
+  ];
+  const ETIKET = { mahalle:"Mahalle", koy:"Köy", cadde:"Cadde", bulvar:"Bulvar", sokak:"Sokak", meydan:"Meydan", site:"Site", bina:"Bina", blok:"Blok",
+    kapiNo:"Kapı no", kat:"Kat", daire:"Daire", postaKodu:"Posta kodu", ilce:"İlçe", il:"İl", ilKodu:"Plaka kodu" };
+  const $ = (id) => document.getElementById(id);
+  let bicim = "tek-satir";
+  const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  function guncelle() {
+    const a = parse($("girdi").value);
+    $("normal").textContent = format(a, { bicim }) || "—";
+    const t = $("alanlar"); t.replaceChildren();
+    for (const [k, ad] of Object.entries(ETIKET)) {
+      const tr = document.createElement("tr");
+      tr.append(el("td", ad), a[k] === undefined ? el("td", "—", "bos") : el("td", String(a[k])));
+      t.append(tr);
+    }
+    if (a.diger.length) { const tr = document.createElement("tr"); tr.append(el("td", "Diğer"), el("td", a.diger.join(" · "))); t.append(tr); }
+    $("uyarilar").replaceChildren(...a.uyarilar.map((u) => el("li", u)));
+    $("json").textContent = JSON.stringify(a, null, 2);
+  }
+  for (const o of ORNEKLER) {
+    const b = el("button", o.length > 42 ? o.slice(0, 40) + "…" : o);
+    b.title = o; b.onclick = () => { $("girdi").value = o; guncelle(); };
+    $("ornekler").append(b);
+  }
+  for (const b of document.querySelectorAll(".sekme button")) b.onclick = () => {
+    bicim = b.dataset.b; document.querySelectorAll(".sekme button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); guncelle();
+  };
+  $("girdi").addEventListener("input", guncelle);
+  guncelle();
+</script>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</body>
+</html>
