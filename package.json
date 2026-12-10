@@ -48,7 +48,8 @@
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node scripts/copy-dts.mjs && node scripts/build-demo.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm test && npm run build"
   },
   "devDependencies": {
     "tsup": "^9.0.0",
