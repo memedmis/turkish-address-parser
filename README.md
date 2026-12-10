@@ -4,12 +4,12 @@
 mahalle, cadde, sokak, site, bina, blok, kapı no, kat, daire, posta kodu, ilçe ve il
 alanlarına ayırır; standart biçimde yeniden yazar.
 
-**[▶ Tarayıcıda dene](https://zeusgromx.github.io/adres/)** · Bağımlılık yok · TypeScript · ESM + CJS · MIT
+**[▶ Tarayıcıda dene](https://zeusgromx.github.io/turkish-address-parser/)** · Bağımlılık yok · TypeScript · ESM + CJS · MIT
 
 [English](#english)
 
 ```ts
-import { parse, normalize } from "adres";
+import { parse, normalize } from "turkish-address-parser";
 
 parse("ATATÜRK MH. CUMHURIYET CD NO:5 D:3 34710 KADIKÖY/ISTANBUL");
 // {
@@ -45,7 +45,7 @@ eşleştirmek, tekrar eden müşterileri bulmak ya da formu otomatik doldurmak k
 ## Kurulum
 
 ```bash
-npm install adres
+npm install turkish-address-parser
 ```
 
 Node 20+, Deno, Bun ve tarayıcılarda çalışır. Hiçbir bağımlılığı yoktur ve adres
@@ -94,7 +94,7 @@ Seçenekler: `bicim: "tek-satir" | "cok-satir"`, `digerDahil: boolean` (varsayı
 ### Yardımcılar
 
 ```ts
-import { ILLER, ilBul, ilByKod, ilByPostaKodu, trUpper, trLower, trTitle } from "adres";
+import { ILLER, ilBul, ilByKod, ilByPostaKodu, trUpper, trLower, trTitle } from "turkish-address-parser";
 
 ilBul("igdir");            // { kod: 76, ad: "Iğdır", bolge: "Doğu Anadolu" }
 ilByPostaKodu("06420");    // { kod: 6, ad: "Ankara", ... }
@@ -118,13 +118,13 @@ trTitle("İSTİKLAL CADDESİ"); // "İstiklal Caddesi"
   kaynaklar gerekir.
 
 Yanlış ayrıştırılan bir adres bulursanız lütfen
-[issue açın](https://github.com/zeusgromx/adres/issues/new) (kişisel bilgileri
+[issue açın](https://github.com/zeusgromx/turkish-address-parser/issues/new) (kişisel bilgileri
 değiştirerek). Her örnek bir test olur.
 
 ## Katkı
 
 ```bash
-git clone https://github.com/zeusgromx/adres && cd adres
+git clone https://github.com/zeusgromx/turkish-address-parser && cd adres
 npm install
 npm test        # vitest
 npm run build   # dist/ + docs/adres.js
@@ -145,7 +145,7 @@ Yeni bir adres biçimi eklerken önce `test/parse.test.ts` dosyasına başarıs�
 province) and rewrites them in a standard format. Zero dependencies, TypeScript, ESM + CJS.
 
 ```ts
-import { parse, normalize } from "adres";
+import { parse, normalize } from "turkish-address-parser";
 
 parse("Atatürk Mah. Cumhuriyet Cad. No:5 D:3 34710 Kadıköy/İstanbul");
 // { mahalle: "Atatürk Mahallesi", cadde: "Cumhuriyet Caddesi", kapiNo: "5", daire: "3",
@@ -158,4 +158,4 @@ Field names are Turkish: `mahalle` (neighbourhood), `cadde` (avenue), `sokak` (s
 `ilce` (district), `il` (province), `ilKodu` (province/plate code), `diger` (unparsed
 parts), `uyarilar` (warnings). It handles abbreviations, ALL CAPS, missing Turkish
 characters and the dotless/dotted I problem.
-[Try it in your browser](https://zeusgromx.github.io/adres/).
+[Try it in your browser](https://zeusgromx.github.io/turkish-address-parser/).

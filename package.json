@@ -1,5 +1,5 @@
 {
-  "name": "adres",
+  "name": "turkish-address-parser",
   "version": "0.1.0",
   "description": "Türkçe adres ayrıştırıcı ve normalleştirici: serbest yazılmış adresi mahalle, cadde, sokak, no, daire, ilçe, il ve posta kodu alanlarına ayırır. Turkish address parser.",
   "keywords": [
@@ -18,10 +18,10 @@
   "author": "zeusgromx",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zeusgromx/adres.git"
+    "url": "git+https://github.com/zeusgromx/turkish-address-parser.git"
   },
-  "homepage": "https://zeusgromx.github.io/adres/",
-  "bugs": "https://github.com/zeusgromx/adres/issues",
+  "homepage": "https://zeusgromx.github.io/turkish-address-parser/",
+  "bugs": "https://github.com/zeusgromx/turkish-address-parser/issues",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
